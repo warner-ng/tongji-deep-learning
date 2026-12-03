@@ -1,0 +1,42 @@
+[
+  {
+    "file": "val/daisy/483886997_27ee798327.jpg",
+    "actual": "daisy",
+    "resnet": "daisy",
+    "resnet_prob": 0.9979179501533508,
+    "alexnet": "daisy",
+    "alexnet_prob": 0.7849193215370178
+  },
+  {
+    "file": "val/dandelion/15378782362_4161b23af7_m.jpg",
+    "actual": "dandelion",
+    "resnet": "dandelion",
+    "resnet_prob": 0.9654759168624878,
+    "alexnet": "dandelion",
+    "alexnet_prob": 0.8125492334365845
+  },
+  {
+    "file": "val/roses/14154164774_3b39d36778.jpg",
+    "actual": "roses",
+    "resnet": "roses",
+    "resnet_prob": 0.9793515205383301,
+    "alexnet": "tulips",
+    "alexnet_prob": 0.5342867374420166
+  },
+  {
+    "file": "val/sunflowers/3950020811_dab89bebc0_n.jpg",
+    "actual": "sunflowers",
+    "resnet": "tulips",
+    "resnet_prob": 0.5419373512268066,
+    "alexnet": "tulips",
+    "alexnet_prob": 0.6724506616592407
+  },
+  {
+    "file": "val/tulips/16937554595_3e1de22f9c.jpg",
+    "actual": "tulips",
+    "resnet": "tulips",
+    "resnet_prob": 0.9586319923400879,
+    "alexnet": "tulips",
+    "alexnet_prob": 0.9554036259651184
+  }
+]

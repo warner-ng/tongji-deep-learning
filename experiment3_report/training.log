@@ -1,0 +1,34 @@
+DEVICE cuda NVIDIA GeForce RTX 4090 Laptop GPU TORCH 2.5.1
+{"name": "flower_pretrained", "epoch": 1, "train_count": 3306, "val_count": 364, "train_loss": 0.503307965745799, "val_correct": 334, "val_accuracy": 0.9175824175824175, "seconds": 11.096399784088135}
+{"name": "flower_pretrained", "epoch": 2, "train_count": 3306, "val_count": 364, "train_loss": 0.32718277642817767, "val_correct": 333, "val_accuracy": 0.9148351648351648, "seconds": 17.032501459121704}
+{"name": "flower_pretrained", "epoch": 3, "train_count": 3306, "val_count": 364, "train_loss": 0.3062763197163849, "val_correct": 340, "val_accuracy": 0.9340659340659341, "seconds": 22.99957251548767}
+{"name": "flower_scratch", "epoch": 1, "train_count": 3306, "val_count": 364, "train_loss": 1.305545724166644, "val_correct": 172, "val_accuracy": 0.4725274725274725, "seconds": 6.109028339385986}
+{"name": "flower_scratch", "epoch": 2, "train_count": 3306, "val_count": 364, "train_loss": 1.1103332935141133, "val_correct": 223, "val_accuracy": 0.6126373626373627, "seconds": 12.786822319030762}
+{"name": "flower_scratch", "epoch": 3, "train_count": 3306, "val_count": 364, "train_loss": 0.9850053731701407, "val_correct": 244, "val_accuracy": 0.6703296703296703, "seconds": 18.265353679656982}
+{"name": "flower_scratch", "epoch": 4, "train_count": 3306, "val_count": 364, "train_loss": 0.9159097594343671, "val_correct": 240, "val_accuracy": 0.6593406593406593, "seconds": 23.84482169151306}
+{"name": "flower_scratch", "epoch": 5, "train_count": 3306, "val_count": 364, "train_loss": 0.8873317465231192, "val_correct": 256, "val_accuracy": 0.7032967032967034, "seconds": 29.834285974502563}
+{"name": "flower_scratch", "epoch": 6, "train_count": 3306, "val_count": 364, "train_loss": 0.8634779835857915, "val_correct": 257, "val_accuracy": 0.7060439560439561, "seconds": 35.28575682640076}
+{"name": "flower_scratch", "epoch": 7, "train_count": 3306, "val_count": 364, "train_loss": 0.8078846078043769, "val_correct": 272, "val_accuracy": 0.7472527472527473, "seconds": 41.12871265411377}
+{"name": "flower_scratch", "epoch": 8, "train_count": 3306, "val_count": 364, "train_loss": 0.8061492964129555, "val_correct": 275, "val_accuracy": 0.7554945054945055, "seconds": 46.49997591972351}
+{"name": "flower_scratch", "epoch": 9, "train_count": 3306, "val_count": 364, "train_loss": 0.7763040335482708, "val_correct": 264, "val_accuracy": 0.7252747252747253, "seconds": 52.0852530002594}
+{"name": "flower_scratch", "epoch": 10, "train_count": 3306, "val_count": 364, "train_loss": 0.7562199190249965, "val_correct": 265, "val_accuracy": 0.728021978021978, "seconds": 58.30711531639099}
+{"name": "flower_scratch", "epoch": 11, "train_count": 3306, "val_count": 364, "train_loss": 0.7276730237047526, "val_correct": 282, "val_accuracy": 0.7747252747252747, "seconds": 64.02067136764526}
+{"name": "flower_scratch", "epoch": 12, "train_count": 3306, "val_count": 364, "train_loss": 0.7230343567697626, "val_correct": 281, "val_accuracy": 0.771978021978022, "seconds": 70.30410265922546}
+{"name": "flower_scratch", "epoch": 13, "train_count": 3306, "val_count": 364, "train_loss": 0.6794939915014626, "val_correct": 289, "val_accuracy": 0.7939560439560439, "seconds": 75.7873842716217}
+{"name": "flower_scratch", "epoch": 14, "train_count": 3306, "val_count": 364, "train_loss": 0.6812775891546906, "val_correct": 287, "val_accuracy": 0.7884615384615384, "seconds": 81.16960453987122}
+{"name": "flower_scratch", "epoch": 15, "train_count": 3306, "val_count": 364, "train_loss": 0.6611208176151305, "val_correct": 280, "val_accuracy": 0.7692307692307693, "seconds": 86.62777972221375}
+{"name": "flower_scratch", "epoch": 16, "train_count": 3306, "val_count": 364, "train_loss": 0.660344761894893, "val_correct": 291, "val_accuracy": 0.7994505494505495, "seconds": 92.39686131477356}
+{"name": "flower_scratch", "epoch": 17, "train_count": 3306, "val_count": 364, "train_loss": 0.6565187456603492, "val_correct": 299, "val_accuracy": 0.8214285714285714, "seconds": 98.25060439109802}
+{"name": "flower_scratch", "epoch": 18, "train_count": 3306, "val_count": 364, "train_loss": 0.6231255397173541, "val_correct": 303, "val_accuracy": 0.8324175824175825, "seconds": 103.87744903564453}
+{"name": "flower_scratch", "epoch": 19, "train_count": 3306, "val_count": 364, "train_loss": 0.6026881911216616, "val_correct": 294, "val_accuracy": 0.8076923076923077, "seconds": 109.94430756568909}
+{"name": "flower_scratch", "epoch": 20, "train_count": 3306, "val_count": 364, "train_loss": 0.591035215838779, "val_correct": 277, "val_accuracy": 0.760989010989011, "seconds": 115.8642144203186}
+FLOWER_SAMPLES [{"file": "val/daisy/10437754174_22ec990b77_m.jpg", "actual": "daisy", "resnet": "daisy", "resnet_prob": 0.9978579878807068, "alexnet": "daisy", "alexnet_prob": 0.885273277759552}, {"file": "val/dandelion/10486992895_20b344ce2d_n.jpg", "actual": "dandelion", "resnet": "dandelion", "resnet_prob": 0.9998795986175537, "alexnet": "dandelion", "alexnet_prob": 0.9275913834571838}, {"file": "val/roses/12240577184_b0de0e53ea_n.jpg", "actual": "roses", "resnet": "roses", "resnet_prob": 0.9819226264953613, "alexnet": "roses", "alexnet_prob": 0.5306446552276611}, {"file": "val/sunflowers/1008566138_6927679c8a.jpg", "actual": "sunflowers", "resnet": "sunflowers", "resnet_prob": 0.9774661660194397, "alexnet": "sunflowers", "alexnet_prob": 0.9520047307014465}, {"file": "val/tulips/10686568196_b1915544a8.jpg", "actual": "tulips", "resnet": "tulips", "resnet_prob": 0.904491126537323, "alexnet": "roses", "alexnet_prob": 0.7333905696868896}]
+{"name": "mnist_resnet18", "epoch": 1, "train_count": 50000, "val_count": 10000, "train_loss": 0.1360231966161728, "val_correct": 9715, "val_accuracy": 0.9715, "seconds": 6.610466003417969}
+{"name": "mnist_resnet18", "epoch": 2, "train_count": 50000, "val_count": 10000, "train_loss": 0.05582393032073975, "val_correct": 9806, "val_accuracy": 0.9806, "seconds": 12.999730110168457}
+{"name": "mnist_resnet18", "epoch": 3, "train_count": 50000, "val_count": 10000, "train_loss": 0.04249452124223113, "val_correct": 9816, "val_accuracy": 0.9816, "seconds": 17.2019522190094}
+MNIST_TEST mnist_resnet18 {'correct': 9831, 'count': 10000, 'accuracy': 0.9831}
+{"name": "mnist_lenet", "epoch": 1, "train_count": 50000, "val_count": 10000, "train_loss": 0.5086286097812652, "val_correct": 9345, "val_accuracy": 0.9345, "seconds": 2.68361496925354}
+{"name": "mnist_lenet", "epoch": 2, "train_count": 50000, "val_count": 10000, "train_loss": 0.14397532737255098, "val_correct": 9637, "val_accuracy": 0.9637, "seconds": 5.033611536026001}
+{"name": "mnist_lenet", "epoch": 3, "train_count": 50000, "val_count": 10000, "train_loss": 0.09348211415290833, "val_correct": 9728, "val_accuracy": 0.9728, "seconds": 7.367330551147461}
+MNIST_TEST mnist_lenet {'correct': 9756, 'count': 10000, 'accuracy': 0.9756}
+ALL_COMPLETE

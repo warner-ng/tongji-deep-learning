@@ -1,0 +1,91 @@
+original: original.tex
+revised:  main.tex
+
+== Invariants (must be unchanged unless the change is intended and reported) ==
+  numbers                            unchanged (72)
+  citations                          unchanged (2)
+  cross-references and labels        unchanged (4)
+  math                               unchanged (3 segments)
+  formal statements                  unchanged (0)
+  preamble                           unchanged
+
+  RESULT: all invariants hold
+
+== Conservation warnings (do not affect the exit status) ==
+  qualifiers and concessions: 3 -> 3
+  capitalized terms not in the original: 0
+  quoted strings not in the original: 0
+  sentences: 29 of 37 unchanged; 7 changed, 1 merged or split, 0 added, 0 removed
+
+== Changed sentences (match each to a rule in the report) ==
+  C1 [changed] original line 17
+    - 课程实现是面向五分类的精简版本，并非原始 AlexNet 的完整复现 [cite] 。
+    + 课程实现采用适合花卉五分类任务的精简结构 [cite] 。
+  C2 [split] original line 21
+    - 训练损失总体下降，验证准确率有波动；训练数据增强和 Dropout 使训练损失与验证指标不能直接视为同一种量。
+    + 训练损失总体下降，验证准确率在上升过程中有所波动。
+    + 训练时使用的数据增强与 Dropout 会影响损失；验证时则使用固定缩放图像，并关闭 Dropout。
+  C3 [changed] original line 21
+    - 较晚轮次的验证波动可能与有限验证集、优化过程及过拟合有关，不能仅凭这些曲线断言其原因。
+    + 较晚轮次的验证波动可能与有限验证集、优化过程及过拟合有关。
+  C4 [changed] original line 24
+    - 这表明观察到运行间波动；仅三次运行，且验证集合和随机初始化均随种子变化，不能据此判断差异是否具有统计显著性，也不能单独归因于训练集变化。
+    + 三次结果存在波动，实验中的验证集合和随机初始化均随种子变化。
+  C5 [changed] original line 24
+    - 若需严格比较，应固定独立测试集，增加重复次数并设计配对实验。
+    + 进一步比较不同训练集的影响时，可以固定独立测试集、增加重复次数并采用配对实验。
+  C6 [changed] original line 33
+    - 使用此前训练保存的 AlexNet.pth 和课程的 predict.py，对已有验证集中的一张蒲公英图像进行预测，最高概率为 dandelion（0.928）。
+    + 使用此前训练保存的 AlexNet.pth 和课程的 predict.py，预测已有验证集中的一张蒲公英图像，最高概率为 dandelion（0.928）。
+  C7 [changed] original line 33
+    - 该图属于验证集，因此这一结果仅演示预测流程，不能作为独立测试集上的泛化性能。
+    + 这张图片来自验证集，预测结果展示了模型对该样本的分类。
+  C8 [changed] original line 35
+    - 此次结果显示，增加训练轮数使训练损失总体降低，验证准确率并非单调变化；不同随机设置下的三次 50% 训练实验也产生了可见的结果差异。
+    + 此次结果显示，随着训练轮数增加，训练损失总体降低，验证准确率在上升过程中有所波动；不同随机设置下的三次 50% 训练实验也产生了可见的结果差异。
+
+== AI-tell candidates (main.tex) ==
+  [verify] worklog                1 -> 1  predict.py x1
+  zh_verbose                      1 -> 0   (冗余动词结构，改用直接动词)
+  [verify] zh_scope               1 -> 0  
+  [verify] zh_translationese      1 -> 0  
+  [verify] zh_worklog             3 -> 3  脚本 x2, 随机种子 x1
+  no remove-type candidates
+
+== Evidence placeholders to fill ==
+  count 0 -> 0
+  none
+
+== Coined labels (SKILL.md Rule 2; keep established terms, replace or report the rest) ==
+  no definition or citation: 0 -> 0
+
+== Sentence patterns (candidates; see SKILL.md Rule 4) ==
+  adjacent sentences with one skeleton (4.3)                 0 -> 1 adjacent pairs; runs of 3+ listed
+  clauses with 2+ 顿号 (4.5, keep content lists)               8 -> 8
+      line 15: 使用 Conda 环境 tongji-dl、PyTorch 2.5.1、torchvision 0.20.1 和 NVIDIA GeF...
+      line 15: 分为 daisy、dandelion、roses、sunflowers、tulips 五类
+      line 17: 卷积通道数依次为 48、128、192、192、128
+      line 17: 全连接层为 4608、2048、2048、5
+      line 18: 再用随机种子 11、22、33 分别生成不同的分层划分
+      line 21: 原有划分在第 1、10、20 轮的训练损失分别为 1.442、0.846、0.668
+      line 21: 验证准确率分别为 44.78%、71.70%、74.18%
+      line 35: 借助 Codex 编写实验脚本、运行训练、记录每轮指标并整理报告
+  paragraph opens with a comment, no referent (4.7)          0 -> 0
+  consecutive paragraphs opening with a signpost (4.8)       0 -> 0
+  paragraphs crowded with semicolons or asides (Rule 3)      3 -> 2
+      line 17: 3 semicolon(s), 1 aside(s): 采用课程代码中的五层卷积网络，卷积通道数依次为 48、128、192、192、128，使用 ReLU、三次最大池化...
+      line 21: 2 semicolon(s), 0 aside(s): 原有划分在第 1、10、20 轮的训练损失分别为 1.442、0.846、0.668，验证准确率分别为 44.78...
+  line ending in a colon before a list (4.2; verify)         0 -> 0
+  ordinal headings, 3+ in a row (4.6; not manuscript numbering) 0 -> 0
+
+== Dashes used as punctuation ==
+  count 0 -> 0
+  none
+
+== Sentences ==
+  over 90 characters: 2 -> 2
+      line 15 (94 characters): 实验在 Linux 实体机运行，使用 Conda 环境 tongji-dl、PyTorch 2.5.1、torchvision 0.20.1 和 NVIDIA GeForce RTX 4090 ...
+      line 17 (95 characters): 采用课程代码中的五层卷积网络，卷积通道数依次为 48、128、192、192、128，使用 ReLU、三次最大池化和两处 Dropout（概率 0.5），全连接层为 4608、2048、2048、5。
+
+== Structure ==
+  top-level headings in main text: 5

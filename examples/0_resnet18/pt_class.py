@@ -36,6 +36,7 @@ trainer.save_checkpoint("resnet18_mnist.pt")
 
 def get_prediction(x, model: pl.LightningModule):
     model.freeze() # prepares model for predicting
+    x = x.to(model.device)
     probabilities = torch.softmax(model(x), dim=1)
     predicted_class= torch.argmax(probabilities, dim=1)
     return predicted_class, probabilities

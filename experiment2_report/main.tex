@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Noto Serif CJK SC}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\hypersetup{hidelinks}
+\title{深度学习实验二：AlexNet 花卉图像分类}
+\author{吴秉寰 \quad 学号：2352662}
+\date{2026年11月24日}
+\begin{document}
+\maketitle
+\section{实验目的}
+熟悉卷积神经网络的训练和预测流程，了解 AlexNet 的基本结构，并观察训练轮数和训练数据量对训练损失和验证准确率的影响。
+
+\section{实验环境与数据}
+实验在一台装有 NVIDIA GeForce RTX 4090 Laptop GPU 的 Linux 机器上进行，软件环境为 Conda 环境 \texttt{tongji-dl}，PyTorch 2.5.1，torchvision 0.20.1。
+
+花卉数据集共 3670 张图片，分为 daisy、dandelion、roses、sunflowers、tulips 五类。课程提供的划分中，训练集 3306 张（约 90\%），验证集 364 张。另外，我在每个类别内随机抽取约 50\% 的图片作训练集、约 10\% 作验证集，剩下约 40\% 不使用，用来考察训练数据减少后的效果。
+
+\section{模型与方法}
+模型使用课程代码中的网络。它有五个卷积层，通道数分别为 48、128、192、192、128，激活函数为 ReLU，中间有三次最大池化。全连接部分为 $4608\to2048\to2048\to5$，其中有两处 Dropout，概率为 0.5。这个网络是课程针对五分类任务简化过的版本，比原始 AlexNet \cite{alexnet} 小。
+
+训练时，图片先随机裁剪到 $224\times224$，再随机水平翻转；验证时直接缩放到 $224\times224$。两者都用均值 0.5、标准差 0.5 做归一化。损失函数为交叉熵，优化器为 Adam，学习率 $2\times10^{-4}$，batch size 为 32。
+
+实验分两部分：
+\begin{enumerate}
+\item 用课程原有划分训练 20 轮；
+\item 分别取随机种子 11、22、33，各生成一份 50\% 划分，每份训练 10 轮。
+\end{enumerate}
+
+每次实验都重新初始化模型。需要说明的是，种子不仅决定数据怎么划分，也会影响参数初始化、数据打乱和数据增强。
+
+\section{结果与分析}
+\subsection{训练轮数的影响}
+用原有划分训练时：
+\begin{itemize}
+\item 第 1 轮：训练损失 1.442，验证准确率 44.78\%；
+\item 第 10 轮：训练损失 0.846，验证准确率 71.70\%；
+\item 第 20 轮：训练损失 0.668，验证准确率 74.18\%；
+\item 验证准确率最高为 78.30\%，出现在第 19 轮。
+\end{itemize}
+
+曲线见图\ref{fig:curves}。训练损失基本一路下降，验证准确率前 10 轮上升很快，之后上升变慢，并在 70\% 到 78\% 之间来回波动。我认为一方面是验证集只有 364 张，单轮准确率本身就不太稳定；另一方面，模型在后期可能开始有一些过拟合。另外，训练时有数据增强和 Dropout（用于抑制过拟合 \cite{dropout}），验证时没有，所以训练损失和验证准确率的变化趋势不一定同步。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\textwidth]{training_curves.pdf}\caption{不同设置下的训练损失与验证准确率}\label{fig:curves}\end{figure}
+
+\subsection{不同数据划分的重复实验}
+表\ref{tab:runs}是三组 50\% 划分在第 10 轮的结果。三组的验证准确率平均为 63.92\%，标准差为 4.16 个百分点；训练损失平均为 0.905，标准差为 0.016。
+
+可以看出两点：
+\begin{enumerate}
+\item 三组的训练损失很接近，但验证准确率最多差了 7.7 个百分点，说明结果受数据划分和随机性的影响不小。
+\item 第 10 轮时，用原有划分训练的验证准确率是 71.70\%，比 50\% 划分的平均值高出约 8 个百分点，说明训练数据减少确实降低了模型效果。
+\end{enumerate}
+
+不过，这里只做了三次实验，而且每次的验证集也随种子变化，所以这些差异只能作为参考。
+
+\begin{table}[htbp]\centering\caption{50\% 训练集的三次重复实验（第 10 轮）}\label{tab:runs}
+\begin{tabular}{rrrrr}\toprule
+种子 & 训练数 & 验证数 & 训练损失 & 验证准确率 \\\midrule
+11 & 1833 & 364 & 0.915 & 68.68\% \\
+22 & 1833 & 364 & 0.913 & 60.99\% \\
+33 & 1833 & 364 & 0.886 & 62.09\% \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{单图预测}
+我用之前训练保存的 \texttt{AlexNet.pth} 和课程提供的 \texttt{predict.py}，对一张蒲公英图片做了预测，结果为 dandelion，概率 0.928。这张图片来自验证集，所以这里只是演示预测流程。这份权重在整个原验证集上预测对了 249/364 张，准确率为 68.41\%。注意它是之前训练的权重，不是 4.1 节训练出的模型。
+
+\section{实验过程与结论}
+本次实验在课程已有代码和数据的基础上完成，实验脚本的编写、训练过程中指标的记录和报告整理借助了 Codex。
+
+主要结论：
+\begin{enumerate}
+\item 随着训练轮数增加，训练损失稳定下降，但验证准确率在 10 轮之后提升有限，并出现波动。
+\item 把训练数据从 90\% 减到 50\% 后，验证准确率明显下降。
+\item 不同随机划分之间的结果差异也比较明显。
+\end{enumerate}
+
+每轮的指标、随机划分结果和训练脚本都保存在报告目录中。
+
+\begin{thebibliography}{9}
+\bibitem{alexnet} A. Krizhevsky, I. Sutskever, and G. E. Hinton. ImageNet Classification with Deep Convolutional Neural Networks. \emph{NeurIPS}, 2012. \url{https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html}.
+\bibitem{dropout} N. Srivastava et al. Dropout: A Simple Way to Prevent Neural Networks from Overfitting. \emph{Journal of Machine Learning Research}, 15:1929--1958, 2014. \url{https://www.jmlr.org/papers/v15/srivastava14a.html}.
+\end{thebibliography}
+\end{document}

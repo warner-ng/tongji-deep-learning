@@ -1,0 +1,12 @@
+{
+  "mnist_resnet18": {
+    "correct": 9831,
+    "count": 10000,
+    "accuracy": 0.9831
+  },
+  "mnist_lenet": {
+    "correct": 9756,
+    "count": 10000,
+    "accuracy": 0.9756
+  }
+}

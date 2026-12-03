@@ -1,0 +1,40 @@
+file: main.tex  (LaTeX, Chinese)
+
+== AI-tell candidates (main.tex) ==
+  [verify] worklog                1  random\_predictions.json x1
+  [verify] zh_worklog             4  随机种子 x3, 脚本 x1
+  no remove-type candidates
+
+== Evidence placeholders to fill ==
+  none
+
+== Coined labels (SKILL.md Rule 2; keep established terms, replace or report the rest) ==
+  no definition or citation: 0
+
+== Sentence patterns (candidates; see SKILL.md Rule 4) ==
+  adjacent sentences with one skeleton (4.3)                 0 adjacent pairs; runs of 3+ listed
+  clauses with 2+ 顿号 (4.5, keep content lists)               7
+      line 15: 使用 NVIDIA GeForce RTX 4090 Laptop GPU、Conda 环境 tongji-dl、PyTorch 2....
+      line 17: 两个 ResNet-34 实验使用相同的数据、图像预处理、训练参数和随机种子 42
+      line 21: 我补全了卷积、批归一化、ReLU 和残差相加的步骤 [cite]
+      line 23: ResNet-50 和 ResNet-101 使用 ⟨M⟩、⟨M⟩、⟨M⟩ 卷积组成的 Bottleneck
+      line 71: 残差块代码、训练脚本、绘图与报告整理借助了 Codex
+      line 73: ResNet-34、50、101 使用不同数量和类型的残差块
+      line 75: 从零训练的 ResNet-18、预训练 ResNet-18 和 LeNet 的测试准确率分别为 98.31%、98.75% 和 97.56%
+  paragraph opens with a comment, no referent (4.7)          0
+  consecutive paragraphs opening with a signpost (4.8)       0
+  paragraphs crowded with semicolons or asides (Rule 3)      1
+      line 23: 2 semicolon(s), 0 aside(s): ResNet-34 使用两个 ⟨M⟩ 卷积组成的 BasicBlock；ResNet-50 和 ResNet-10...
+  line ending in a colon before a list (4.2; verify)         1
+      line 71: 本次实验在课程提供的代码和数据基础上完成，残差块代码、训练脚本、绘图与报告整理借助了 Codex。实验得到以下结果：
+  ordinal headings, 3+ in a row (4.6; not manuscript numbering) 0
+
+== Dashes used as punctuation ==
+  none
+
+== Sentences ==
+  over 90 characters: 1 of 46 sentences
+      line 15 (94 characters): 实验在 Linux 机器上进行，使用 NVIDIA GeForce RTX 4090 Laptop GPU、Conda 环境 tongji-dl、PyTorch 2.5.1 和 torchvis...
+
+== Structure ==
+  top-level headings in main text: 6

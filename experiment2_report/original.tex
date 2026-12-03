@@ -1,0 +1,40 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Noto Serif CJK SC}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\hypersetup{hidelinks}
+\title{深度学习实验二：AlexNet 花卉图像分类}
+\author{吴秉寰 \quad 学号：2352662}
+\date{2026年11月24日}
+\begin{document}
+\maketitle
+\section{实验目的}
+熟悉卷积神经网络的训练和预测流程，理解 AlexNet 的主要结构，考察训练轮数和不同数据划分对损失及验证准确率的影响。
+\section{实验环境与数据}
+实验在 Linux 实体机运行，使用 Conda 环境 \texttt{tongji-dl}、PyTorch 2.5.1、torchvision 0.20.1 和 NVIDIA GeForce RTX 4090 Laptop GPU。花卉数据集共 3670 张，分为 daisy、dandelion、roses、sunflowers、tulips 五类。原有划分包含 3306 张训练图和 364 张验证图；额外实验按类别分别随机取约 50\% 作训练、10\% 作验证，其余约 40\% 未参与该次训练和验证。
+\section{模型与方法}
+采用课程代码中的五层卷积网络，卷积通道数依次为 48、128、192、192、128，使用 ReLU、三次最大池化和两处 Dropout（概率 0.5），全连接层为 4608、2048、2048、5。课程实现是面向五分类的精简版本，并非原始 AlexNet 的完整复现\cite{alexnet}。训练图像随机裁剪至 $224\times224$ 并随机水平翻转；验证图像直接缩放至 $224\times224$。两者均按均值和标准差 0.5 归一化。
+使用交叉熵损失、Adam 优化器，学习率 $2\times10^{-4}$，训练批量为 32。训练损失按样本数加权平均，验证准确率为正确数除以验证样本数。先使用原有划分训练 20 轮；再用随机种子 11、22、33 分别生成不同的分层划分，各训练 10 轮。每组重新初始化模型；种子同时影响初始化、打乱及增强，因此组间差异不只来自训练样本变化。
+\section{结果与分析}
+\subsection{训练轮数}
+原有划分在第 1、10、20 轮的训练损失分别为 1.442、0.846、0.668，验证准确率分别为 44.78\%、71.70\%、74.18\%；最高验证准确率为 78.30\%（第 19 轮）。训练和验证曲线见图\ref{fig:curves}。训练损失总体下降，验证准确率有波动；训练数据增强和 Dropout 使训练损失与验证指标不能直接视为同一种量。较晚轮次的验证波动可能与有限验证集、优化过程及过拟合有关，不能仅凭这些曲线断言其原因。Dropout 旨在缓解过拟合\cite{dropout}。
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\textwidth]{training_curves.pdf}\caption{不同设置下的训练损失与验证准确率}\label{fig:curves}\end{figure}
+\subsection{不同数据划分的重复实验}
+表\ref{tab:runs}列出三次独立运行第 10 轮的结果。准确率平均值为 63.92\%，样本标准差为 4.16 个百分点；损失平均值为 0.905，样本标准差为 0.016。这表明观察到运行间波动；仅三次运行，且验证集合和随机初始化均随种子变化，不能据此判断差异是否具有统计显著性，也不能单独归因于训练集变化。若需严格比较，应固定独立测试集，增加重复次数并设计配对实验。
+\begin{table}[htbp]\centering\caption{50\% 训练集的三次重复实验（第 10 轮）}\label{tab:runs}
+\begin{tabular}{rrrrr}\toprule
+种子 & 训练数 & 验证数 & 训练损失 & 验证准确率 \\\midrule
+11 & 1833 & 364 & 0.915 & 68.68\% \\
+22 & 1833 & 364 & 0.913 & 60.99\% \\
+33 & 1833 & 364 & 0.886 & 62.09\% \\
+\bottomrule\end{tabular}\end{table}
+\subsection{单图预测}
+使用此前训练保存的 \texttt{AlexNet.pth} 和课程的 \texttt{predict.py}，对已有验证集中的一张蒲公英图像进行预测，最高概率为 dandelion（0.928）。该图属于验证集，因此这一结果仅演示预测流程，不能作为独立测试集上的泛化性能。旧权重在整个原验证集上预测正确 249/364 张，即 68.41\%；它与上述新训练的模型是不同权重。
+\section{实验过程与结论}
+在已有课程环境和数据的基础上，借助 Codex 编写实验脚本、运行训练、记录每轮指标并整理报告。此次结果显示，增加训练轮数使训练损失总体降低，验证准确率并非单调变化；不同随机设置下的三次 50\% 训练实验也产生了可见的结果差异。完整指标、随机划分和训练脚本保存在报告目录中，便于复查。
+\begin{thebibliography}{9}
+\bibitem{alexnet} A. Krizhevsky, I. Sutskever, and G. E. Hinton. ImageNet Classification with Deep Convolutional Neural Networks. \emph{NeurIPS}, 2012. \url{https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html}.
+\bibitem{dropout} N. Srivastava et al. Dropout: A Simple Way to Prevent Neural Networks from Overfitting. \emph{Journal of Machine Learning Research}, 15:1929--1958, 2014. \url{https://www.jmlr.org/papers/v15/srivastava14a.html}.
+\end{thebibliography}
+\end{document}

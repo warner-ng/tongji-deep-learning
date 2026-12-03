@@ -1,0 +1,4 @@
+{"name": "mnist_resnet18_pretrained", "epoch": 1, "train_count": 50000, "val_count": 10000, "train_loss": 0.12118502489089966, "val_correct": 9857, "val_accuracy": 0.9857, "seconds": 5.99826979637146}
+{"name": "mnist_resnet18_pretrained", "epoch": 2, "train_count": 50000, "val_count": 10000, "train_loss": 0.04974614325731993, "val_correct": 9862, "val_accuracy": 0.9862, "seconds": 11.42713189125061}
+{"name": "mnist_resnet18_pretrained", "epoch": 3, "train_count": 50000, "val_count": 10000, "train_loss": 0.03777033069550991, "val_correct": 9850, "val_accuracy": 0.985, "seconds": 17.66729736328125}
+MNIST_TEST_PRETRAINED {'correct': 9875, 'count': 10000, 'accuracy': 0.9875}
